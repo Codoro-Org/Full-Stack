@@ -72,7 +72,7 @@ export default function LeaderboardPage() {
                                     </div>
 
                                     <Avatar className="h-10 w-10 border-2 border-white dark:border-gray-700 shadow-sm mr-4">
-                                        <AvatarImage src={entry.user.profile?.avatarUrl} />
+                                        <AvatarImage src={entry.user.profile?.avatar} />
                                         <AvatarFallback className="bg-indigo-100 text-indigo-600 font-bold">
                                             {entry.user.profile?.displayName?.[0] || 'U'}
                                         </AvatarFallback>

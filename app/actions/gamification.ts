@@ -32,7 +32,7 @@ export async function awardXP(
         select: { amount: true },
     });
 
-    const currentTotalXP = currentXPLogs.reduce((sum, log) => sum + log.amount, 0);
+    const currentTotalXP = currentXPLogs.reduce((sum: number, log: { amount: number }) => sum + log.amount, 0);
     const currentLevel = calculateLevel(currentTotalXP);
 
     // Create XP log entry
@@ -107,7 +107,7 @@ export async function getUserXP(): Promise<XPInfo> {
         select: { amount: true },
     });
 
-    const totalXP = xpLogs.reduce((sum, log) => sum + log.amount, 0);
+    const totalXP = xpLogs.reduce((sum: number, log: { amount: number }) => sum + log.amount, 0);
     const progress = getLevelProgress(totalXP);
 
     return {
@@ -341,7 +341,7 @@ export async function getLeaderboard() {
                     profile: {
                         select: {
                             displayName: true,
-                            avatarUrl: true,
+                            avatar: true,
                         },
                     },
                 },

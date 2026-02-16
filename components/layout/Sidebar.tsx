@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/hooks/useAuth';
 import { tr } from '@/lib/tr';
-import { Trophy, Flame, LogOut, Home, BookOpen, User, Users, ShoppingBag, Code2, Menu } from 'lucide-react';
+import { Trophy, Flame, LogOut, Home, BookOpen, User, Users, ShoppingBag, Code2, Menu, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
@@ -24,6 +24,7 @@ export function Sidebar({ className }: SidebarProps) {
         { href: '/dukkan', label: tr.shop.title, icon: ShoppingBag },
         { href: '/profil', label: tr.profile.title, icon: User },
         { href: '/parents', label: tr.parent.title, icon: Users },
+        { href: '/ayarlar', label: 'Ayarlar', icon: Settings },
     ];
 
     return (

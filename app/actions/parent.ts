@@ -134,7 +134,7 @@ export async function getChildProgress(childId: string) {
         select: { amount: true },
     });
 
-    const totalXP = xpLogs.reduce((sum, log) => sum + log.amount, 0);
+    const totalXP = xpLogs.reduce((sum: number, log: { amount: number }) => sum + log.amount, 0);
 
     // Get child's progress
     const progress = await prisma.userProgress.findMany({
@@ -157,7 +157,7 @@ export async function getChildProgress(childId: string) {
         ],
     });
 
-    const completedLessons = progress.filter((p) => p.status === 'COMPLETED').length;
+    const completedLessons = progress.filter((p: any) => p.status === 'COMPLETED').length;
 
     return {
         child: {
@@ -176,7 +176,7 @@ export async function getChildProgress(childId: string) {
 }
 
 /**
- * Get all linked children for current parent
+ * Get all linked children with their progress for current parent
  */
 export async function getLinkedChildren() {
     const session = await requireRole(UserRole.PARENT);
@@ -187,15 +187,62 @@ export async function getLinkedChildren() {
             child: {
                 include: {
                     profile: true,
+                    streak: true,
+                    progress: {
+                        where: { status: 'COMPLETED' },
+                        orderBy: { updatedAt: 'desc' },
+                        take: 5,
+                    }
                 },
             },
         },
     });
 
-    return relations.map((r) => ({
-        id: r.child.id,
-        displayName: r.child.profile?.displayName || 'Unknown',
-        age: r.child.profile?.age,
-        linkedAt: r.createdAt,
+    // For each child, fetch full stats
+    const childrenWithProgress = await Promise.all(relations.map(async (r: any) => {
+        const childId = r.child.id;
+
+        // Get child's XP
+        const xpLogs = await prisma.xPLog.findMany({
+            where: { userId: childId },
+            select: { amount: true },
+        });
+
+        const totalXP = xpLogs.reduce((sum: number, log: { amount: number }) => sum + log.amount, 0);
+
+        // Calculate level (assuming 1 level per 100 XP for simple calc if no helper)
+        const level = Math.floor(totalXP / 100) + 1;
+
+        // Count completed lessons
+        const completedLessonsCount = await prisma.userProgress.count({
+            where: {
+                userId: childId,
+                status: 'COMPLETED',
+            },
+        });
+
+        return {
+            child: {
+                id: r.child.id,
+                email: decrypt(r.child.email),
+                role: r.child.role,
+                profile: {
+                    id: r.child.profile?.id,
+                    displayName: r.child.profile?.displayName || 'Unknown',
+                    age: r.child.profile?.age,
+                    avatar: r.child.profile?.avatar,
+                    language: r.child.profile?.language || 'tr',
+                }
+            },
+            totalXP,
+            level,
+            currentStreak: r.child.streak?.currentStreak || 0,
+            completedLessons: completedLessonsCount,
+            recentActivity: r.child.progress,
+            linkedAt: r.createdAt,
+        };
     }));
+
+    return childrenWithProgress;
 }
+

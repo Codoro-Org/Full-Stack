@@ -20,10 +20,29 @@ export default function ParentDashboardPage() {
     const queryClient = useQueryClient();
 
     // Fetch children
-    const { data: children, isLoading } = useQuery({
+    const { data: children, isLoading, error } = useQuery({
         queryKey: ['children'],
         queryFn: () => parentAPI.getLinkedChildren(),
+        retry: false,
     });
+
+    const isUnauthorized = error instanceof Error && (error.message.includes('403') || error.message.includes('Unauthorized'));
+
+    // ... (rest of mutation)
+
+    if (isUnauthorized) {
+        return (
+            <div className="flex flex-col items-center justify-center min-h-[50vh] text-center space-y-4">
+                <Users size={64} className="text-gray-300" />
+                <h2 className="text-2xl font-bold">Veli Bölümü</h2>
+                <p className="text-gray-600 max-w-md">
+                    Bu bölüm sadece veli hesapları içindir. Eğer çocuklarınızın gelişimini takip etmek istiyorsanız, lütfen bir veli hesabı ile giriş yapın.
+                </p>
+                <Button onClick={() => window.location.href = '/dashboard'}>Ana Sayfaya Dön</Button>
+            </div>
+        );
+    }
+
 
     // Link child mutation
     const linkChildMutation = useMutation({
