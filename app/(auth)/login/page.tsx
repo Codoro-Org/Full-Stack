@@ -1,5 +1,5 @@
-import { LoginForm } from '@/components/auth/LoginForm';
+import { AuthChoice } from '@/components/auth/AuthChoice';
 
 export default function LoginPage() {
-    return <LoginForm />;
+    return <AuthChoice type="login" />;
 }

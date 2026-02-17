@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useRouter, usePathname } from 'next/navigation';
 import { Code2, X, ArrowRight, Volume2, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -10,29 +9,23 @@ export function WelcomeSplash() {
     const [stage, setStage] = useState<'splash' | 'video' | 'hidden'>('splash');
     const [isMuted, setIsMuted] = useState(false);
     const videoRef = useRef<HTMLVideoElement>(null);
-    const router = useRouter();
-    const pathname = usePathname();
+
 
     useEffect(() => {
         // Check local storage for first visit
         const hasVisited = localStorage.getItem('codoro_has_visited');
 
-        // Show splash for 2.5 seconds first
-        const timer = setTimeout(() => {
-            if (!hasVisited) {
+        if (hasVisited) {
+            setStage('hidden');
+        } else {
+            // Show splash for 2.5 seconds first
+            const timer = setTimeout(() => {
                 // If first visit, transition to video
                 setStage('video');
-            } else {
-                // If returning, just hide
-                if (pathname !== '/') {
-                    router.push('/');
-                }
-                setStage('hidden');
-            }
-        }, 2500);
-
-        return () => clearTimeout(timer);
-    }, [router, pathname]);
+            }, 2500);
+            return () => clearTimeout(timer);
+        }
+    }, []);
 
     useEffect(() => {
         if (stage === 'video' && videoRef.current) {

@@ -15,6 +15,10 @@ export const tr = {
         dontHaveAccount: 'Hesabın yok mu?',
         loginError: 'Giriş başarısız. Lütfen bilgilerinizi kontrol edin.',
         registerError: 'Kayıt başarısız. Lütfen tekrar deneyin.',
+        selectRole: 'Kim giriş yapıyor?',
+        selectRegisterRole: 'Kimin için hesap oluşturuyorsun?',
+        forMyself: 'Kendim İçin',
+        forChild: 'Çocuğum İçin',
     },
 
     // Dashboard

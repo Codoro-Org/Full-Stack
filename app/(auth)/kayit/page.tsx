@@ -1,5 +1,5 @@
-import { RegisterForm } from '@/components/auth/RegisterForm';
+import { AuthChoice } from '@/components/auth/AuthChoice';
 
 export default function RegisterPage() {
-    return <RegisterForm />;
+    return <AuthChoice type="register" />;
 }
