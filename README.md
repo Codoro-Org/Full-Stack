@@ -126,9 +126,9 @@ After seeding, you can use these accounts:
 │   ├── password.ts       # bcrypt hashing
 │   ├── session.ts        # Session management
 │   ├── validation.ts     # Zod schemas
-│   ├── level.ts          # Level calculation
-│   ├── scoring.ts        # Score calculation
-│   ├── unlock.ts         # Lesson unlock logic
+│   ├── game-engine/      # Game Engine & Progression
+│   │   ├── progression/  # Level, Scoring, Unlock logic
+│   │   └── ...
 │   └── analytics.ts      # Event logging
 ├── prisma/
 │   ├── schema.prisma     # Database schema

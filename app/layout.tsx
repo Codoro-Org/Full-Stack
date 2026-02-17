@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { QueryProvider } from "@/lib/query-client";
 import { Toaster } from "@/components/ui/toaster";
+import { WelcomeSplash } from "@/components/layout/WelcomeSplash";
 
 export const metadata: Metadata = {
     title: "Codoro - Gamified Learning Platform",
@@ -17,6 +18,7 @@ export default function RootLayout({
         <html lang="tr">
             <body>
                 <QueryProvider>
+                    <WelcomeSplash />
                     {children}
                     <Toaster />
                 </QueryProvider>

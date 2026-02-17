@@ -1,6 +1,6 @@
 'use client';
 
-import { DailyQuests } from '@/components/gamification/DailyQuests';
+import { DailyQuests } from '@/components/dashboard/DailyQuests';
 import { StreakDisplay } from '@/components/dashboard/StreakDisplay';
 import { XPProgress } from '@/components/dashboard/XPProgress';
 import { useGamification } from '@/hooks/useGamification';

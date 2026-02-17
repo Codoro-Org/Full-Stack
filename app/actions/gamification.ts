@@ -2,10 +2,10 @@
 
 import { prisma } from '@/lib/prisma';
 import { requireAuth } from '@/lib/session';
-import { calculateLevel, getLevelProgress } from '@/lib/level';
+import { calculateLevel, getLevelProgress } from '@/lib/game-engine/progression/level';
 import { logEvent } from '@/lib/analytics';
 import { XPSource, QuestType } from '@prisma/client';
-import { questHelper } from '@/lib/quest-helper';
+import { questHelper } from '@/lib/game-engine/progression/quest-helper';
 
 export interface XPInfo {
     totalXP: number;

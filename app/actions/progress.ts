@@ -3,12 +3,12 @@
 import { prisma } from '@/lib/prisma';
 import { requireAuth } from '@/lib/session';
 import { decrypt } from '@/lib/encryption';
-import { calculateScore, meetsRequiredScore } from '@/lib/scoring';
-import { unlockNextLesson } from '@/lib/unlock';
+import { calculateScore, meetsRequiredScore } from '@/lib/game-engine/progression/scoring';
+import { unlockNextLesson } from '@/lib/game-engine/progression/unlock';
 import { awardXP, updateStreak } from './gamification';
 import { logEvent } from '@/lib/analytics';
 import { ProgressStatus, XPSource, QuestType } from '@prisma/client';
-import { questHelper } from '@/lib/quest-helper';
+import { questHelper } from '@/lib/game-engine/progression/quest-helper';
 
 export interface LessonStartResult {
     success: boolean;

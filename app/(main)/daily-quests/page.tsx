@@ -1,6 +1,6 @@
 'use client';
 
-import { DailyQuests } from '@/components/gamification/DailyQuests';
+import { DailyQuests } from '@/components/dashboard/DailyQuests';
 import { Target, Trophy, Flame, Star } from 'lucide-react';
 import { tr } from '@/lib/tr';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';

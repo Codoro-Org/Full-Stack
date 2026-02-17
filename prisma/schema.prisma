@@ -40,6 +40,7 @@ model User {
   inventory            UserInventory[]
   userQuests           UserQuest[]
   leaderboardEntries   Leaderboard[]
+  gameSessions         GameSession[]
 
   @@map("users")
 }
@@ -126,6 +127,7 @@ model Lesson {
   questions Question[]
   progress  UserProgress[]
   xpLogs    XPLog[]
+  gameSessions GameSession[]
 
   @@unique([moduleId, order])
   @@map("lessons")
@@ -363,4 +365,64 @@ model Leaderboard {
   @@unique([userId, weekStart])
   @@index([weekStart, league, xp(sort: Desc)])
   @@map("leaderboards")
+}
+
+// ============================================
+// GAMEPLAY ENGINE
+// ============================================
+
+enum GameType {
+  CONCEPT_PUZZLE
+  CODE_BUILDER
+  CHALLENGE_MODE
+  DEBUG_MISSION
+}
+
+enum GameStatus {
+  NOT_STARTED
+  ACTIVE
+  SUCCESS
+  FAILED
+}
+
+model GameSession {
+  id          String      @id @default(uuid())
+  userId      String
+  lessonId    String
+  gameType    GameType
+  
+  status      GameStatus  @default(NOT_STARTED)
+  attempts    Int         @default(0)
+  score       Int         @default(0)
+  timeSpent   Int         @default(0) // in seconds
+  hintsUsed   Int         @default(0)
+  
+  startedAt   DateTime    @default(now())
+  completedAt DateTime?
+  
+  // Relations
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson      @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  actions     GameAction[]
+  
+  @@index([userId, lessonId])
+  @@index([status])
+  @@map("game_sessions")
+}
+
+model GameAction {
+  id            String      @id @default(uuid())
+  sessionId     String
+  attemptNumber Int
+  answerData    String      // JSON string with answer details
+  correct       Boolean
+  feedback      String      // JSON string with feedback data
+  xpAwarded     Int         @default(0)
+  timestamp     DateTime    @default(now())
+  
+  // Relations
+  session       GameSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  
+  @@index([sessionId, attemptNumber])
+  @@map("game_actions")
 }
